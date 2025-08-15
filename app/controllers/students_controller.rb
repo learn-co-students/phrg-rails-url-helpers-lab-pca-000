@@ -9,6 +9,12 @@ class StudentsController < ApplicationController
     @student = set_student
   end
 
+  def activate
+    @student = set_student
+    @student.toggle!(:active)
+    redirect_to @student
+  end
+
   private
 
   def set_student
